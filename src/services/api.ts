@@ -22,8 +22,8 @@ api.interceptors.request.use(
       config.headers.Authorization = `Bearer ${token}`;
     }
 
-    // Get tenant ID from localStorage
-    const tenantId = localStorage.getItem('tenantId');
+    // Get tenant ID from localStorage or environment
+    const tenantId = localStorage.getItem('tenantId') || import.meta.env.VITE_TENANT_ID;
     if (tenantId) {
       config.headers['X-Tenant-ID'] = tenantId;
     }
